@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Nerdfest 6.0 Hackathon</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background:#000;
+color:white;
+overflow-x:hidden;
+cursor:none;
+}
+
+/* BACKGROUND CANVAS */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-2;
+}
+
+/* CURSOR */
+
+.cursor{
+width:20px;
+height:20px;
+border-radius:50%;
+background:white;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+box-shadow:0 0 15px white,0 0 30px white;
+z-index:9999;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:radial-gradient(circle at center,#001d3d,#000);
+}
+
+.hero h1{
+font-family:'Orbitron', sans-serif;
+font-size:90px;
+letter-spacing:6px;
+margin:0;
+color:#00f0ff;
+text-shadow:0 0 20px #00f0ff;
+}
+
+.hero h2{
+margin:10px;
+color:#aaa;
+}
+
+.timer{
+font-size:40px;
+margin-top:20px;
+color:#ccc;
+}
+
+/* SECTIONS */
+
+.section{
+padding:80px 10%;
+position:relative;
+z-index:2;
+}
+
+.section h2{
+font-family:'Orbitron', sans-serif;
+font-size:40px;
+border-bottom:2px solid #00f0ff;
+display:inline-block;
+margin-bottom:30px;
+}
+
+/* BLURRED BOX */
+
+.theme-box, .card{
+
+background:rgba(0,0,0,0.55);
+
+backdrop-filter:blur(15px);
+
+border:1px solid rgba(255,255,255,0.08);
+
+padding:30px;
+
+border-radius:10px;
+
+position:relative;
+
+z-index:5;
+
+}
+
+/* GRID */
+
+.coordinator{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+/* BUTTON */
+
+.submit{
+text-align:center;
+}
+
+.submit a{
+padding:15px 30px;
+background:#00f0ff;
+color:black;
+text-decoration:none;
+border-radius:5px;
+font-weight:600;
+}
+
+/* LIST */
+
+ul{
+line-height:2;
+padding-left:20px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+.hero h1{font-size:50px;}
+.coordinator{grid-template-columns:1fr;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+<div class="cursor" id="cursor"></div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>NERDFEST 6.0</h1>
+
+<h2>April 1, 9:45 AM – 3:45 PM</h2>
+
+<div class="timer" id="startTimer"></div>
+<div class="timer" id="hackathonTimer"></div>
+
+</section>
+
+<!-- THEME -->
+
+<section class="section">
+
+<h2>Hackathon Theme</h2>
+
+<div class="theme-box">
+
+<h3>AI for Everyday Problems</h3>
+
+<p>
+The theme of Nerdfest 6.0 Hackathon is "AI for Everyday Problems".
+Participants are encouraged to build intelligent solutions that use Artificial
+Intelligence to solve common real-world problems faced in daily life.
+</p>
+
+<p>
+Projects may focus on healthcare assistance, productivity tools,
+automation systems, accessibility tools, or any solution that
+simplifies everyday tasks using AI technologies.
+</p>
+
+</div>
+
+</section>
+
+<!-- JUDGING -->
+
+<section class="section">
+
+<h2>Judging Criteria</h2>
+
+<div class="theme-box">
+
+<ul>
+
+<li><b>Innovation and Creativity</b></li>
+
+<li><b>Technical Implementation</b></li>
+
+<li><b>Problem Relevance</b></li>
+
+<li><b>Design and User Experience</b></li>
+
+<li><b>Completeness of the Solution</b></li>
+
+<li><b>Idea Pitch and Demo</b></li>
+
+</ul>
+
+</div>
+
+</section>
+
+<!-- INSTRUCTIONS -->
+
+<section class="section">
+
+<h2>Instructions</h2>
+
+<div class="theme-box">
+
+<ul>
+
+<li>At least one team member must be present at the allotted workspace at all times.</li>
+
+<li>Snacks and consumables are not allowed inside the workspace.</li>
+
+<li>Unnecessary roaming is strictly prohibited.</li>
+
+<li>Any technical requirements should be communicated to the event coordinators.</li>
+
+<li>Wi-Fi and power supply for laptops will be provided.</li>
+
+<li>Teams must bring their own extension cords or devices.</li>
+
+<li>Mobile phones must be kept on silent mode.</li>
+
+<li>Headphones are not allowed inside the workspace.</li>
+
+<li>Submission deadlines must be strictly followed.</li>
+
+<li>Judges’ decisions will be final.</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<!-- SUBMIT -->
+
+<section class="section submit">
+
+<h2>Submit Your Project</h2>
+
+<a href="#">Submit Project</a>
+
+</section>
+
+<!-- COORDINATORS -->
+
+<section class="section">
+
+<h2>Event Coordinators</h2>
+
+<div class="coordinator">
+
+<div class="card">
+
+<h3>Staff Coordinators</h3>
+
+<p>Mr. Manikandan</p>
+<p>Ms. Mani Megalai</p>
+
+</div>
+
+<div class="card">
+
+<h3>Student Coordinators</h3>
+
+<p>V. Harish Raghavendra</p>
+<p>Vishaal Niranjan</p>
+<p>S. Dharshik</p>
+<p>J. Sarvesh</p>
+<p>A. Draven</p>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+/* CURSOR */
+
+const cursor = document.getElementById("cursor");
+let mouse = {x:0,y:0};
+
+document.addEventListener("mousemove",(e)=>{
+mouse.x = e.clientX;
+mouse.y = e.clientY;
+cursor.style.left = mouse.x+"px";
+cursor.style.top = mouse.y+"px";
+});
+
+/* CANVAS */
+
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+/* PARTICLES */
+
+let particles = [];
+const RADIUS = 120;
+
+for(let i=0;i<120;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2+1,
+dx:(Math.random()-0.5),
+dy:(Math.random()-0.5)
+});
+}
+
+/* PARTICLE ANIMATION WITH CURSOR REPEL */
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.25)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+
+let dx = p.x - mouse.x;
+let dy = p.y - mouse.y;
+let dist = Math.sqrt(dx*dx + dy*dy);
+
+if(dist < RADIUS){
+let angle = Math.atan2(dy,dx);
+let force = (RADIUS - dist) / RADIUS;
+
+p.x += Math.cos(angle) * force * 6;
+p.y += Math.sin(angle) * force * 6;
+}
+
+p.x += p.dx;
+p.y += p.dy;
+
+if(p.x<0||p.x>canvas.width)p.dx*=-1;
+if(p.y<0||p.y>canvas.height)p.dy*=-1;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="#00f0ff";
+ctx.fill();
+
+});
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+/* COUNTDOWN + HACKATHON TIMER */
+
+const startTime = new Date("2026-04-01T09:45:00+05:30").getTime();
+const endTime = new Date("2026-04-01T15:45:00+05:30").getTime();
+
+const startTimer = document.getElementById("startTimer");
+const hackTimer = document.getElementById("hackathonTimer");
+
+setInterval(function(){
+
+let now = new Date().getTime();
+
+if(now < startTime){
+
+let diff = startTime - now;
+
+let days = Math.floor(diff/(1000*60*60*24));
+let hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+let mins = Math.floor((diff%(1000*60*60))/(1000*60));
+let secs = Math.floor((diff%(1000*60))/1000);
+
+startTimer.innerHTML =
+days+" days "+hours+" hours "+mins+" min "+secs+" sec";
+
+hackTimer.innerHTML="Hackathon starts at 9:45 AM";
+
+}
+
+else if(now >= startTime && now < endTime){
+
+startTimer.innerHTML="Hackathon Running";
+
+let diff = endTime - now;
+
+let hours = Math.floor(diff/(1000*60*60));
+let mins = Math.floor((diff%(1000*60*60))/(1000*60));
+let secs = Math.floor((diff%(1000*60))/1000);
+
+hackTimer.innerHTML =
+hours+" hours "+mins+" min "+secs+" sec remaining";
+
+}
+
+else{
+
+startTimer.innerHTML="Hackathon Finished";
+hackTimer.innerHTML="Thank you for participating!";
+
+}
+
+},1000);
+
+window.addEventListener("resize",()=>{
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+});
+
+</script>
+
+</body>
+</html>
